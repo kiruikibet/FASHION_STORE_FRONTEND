@@ -3,15 +3,23 @@ import ProductCard, { CategoryCard, NewsCard } from "./ProductCard";
 
 export default function ProductGrid({ category, products, viewAllLink }) {
   return (
-    <section className="px-4 m-2 py-8 bg-gray-100">
+    <section className="px-4 m-2 py-8 bg-white/50 rounded-lg">
       {/* Top row: Category title + View All link */}
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-bold">{category}</h2>
+      <div className="flex justify-between items-center mb-8">
+        <div>
+          <h2 
+            className="text-4xl font-light text-purple-900 tracking-wide"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            {category}
+          </h2>
+          <div className="w-16 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 mt-2"></div>
+        </div>
         <a
           href={viewAllLink}
-          className="text-blue-500 font-semibold hover:underline"
+          className="text-purple-600 hover:text-pink-500 font-medium text-sm transition-colors uppercase tracking-wider"
         >
-          View All
+          View All →
         </a>
       </div>
 
@@ -26,10 +34,18 @@ export default function ProductGrid({ category, products, viewAllLink }) {
 }
 export  function CategoryGrid({ category }) {
   return (
-    <section className="px-4 m-2 py-8 bg-gray-100">
+    <section className="px-4 m-2 py-8 bg-white/50 rounded-lg">
       {/* Top row: Category title + View All link */}
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-bold">Shop By Category</h2>
+      <div className="flex justify-between items-center mb-8">
+        <div>
+          <h2 
+            className="text-4xl font-light text-purple-900 tracking-wide"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            Shop By Category
+          </h2>
+          <div className="w-16 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 mt-2"></div>
+        </div>
       </div>
 
       {/* Grid of product cards */}
@@ -45,8 +61,14 @@ export  function CategoryGrid({ category }) {
   return (
     <div className="mt-16 px-6">
       {/* Header */}
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold">News</h2>
+      <div className="mb-8 text-center">
+        <h2 
+          className="text-5xl font-light text-purple-900 tracking-wide"
+          style={{ fontFamily: "'Cormorant Garamond', serif" }}
+        >
+          Fashion News
+        </h2>
+        <div className="w-24 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto mt-4"></div>
       </div>
 
       {/* Grid */}

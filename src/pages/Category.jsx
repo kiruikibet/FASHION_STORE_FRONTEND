@@ -7,32 +7,58 @@ export default function CategoryPage() {
   const { category } = useParams();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setLoading(true);
+    setError("");
+    
     axios
-      .get(`/api/products?category=${category}`)
+      .get(`http://localhost:8000/api/products/`)
       .then((res) => {
-        setProducts(res.data);
+        // Filter products by category
+        const filtered = res.data.filter(
+          (p) => p.category.toLowerCase() === category.replace(/-/g, " ").toLowerCase()
+        );
+        setProducts(filtered);
         setLoading(false);
       })
       .catch((err) => {
         console.error(err);
+        setError("Error fetching products. Please make sure the backend is running.");
         setLoading(false);
       });
   }, [category]);
 
-  if (loading) return <p className="text-center py-20">Loading...</p>;
-  if (!products.length)
+  if (loading) {
     return (
-      <p className="text-center py-20 text-gray-500">
-        No products found in "{category.replace(/-/g, " ")}"
-      </p>
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <p className="text-center text-gray-600">Loading...</p>
+      </div>
     );
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <p className="text-center text-red-500">{error}</p>
+      </div>
+    );
+  }
+
+  if (!products.length) {
+    return (
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <p className="text-center text-gray-500">
+          No products found in "{category.replace(/-/g, " ")}"
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-10">
-      <h1 className="text-3xl font-bold mb-6 capitalize">
+      <h1 className="text-3xl font-bold mb-6 capitalize text-purple-900">
         {category.replace(/-/g, " ")}
       </h1>
 

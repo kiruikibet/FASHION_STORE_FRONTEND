@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api/products", // backend products route
+  baseURL: "http://localhost:8000/api/products", // backend products route
 });
 
 export const getAllProducts = async () => {

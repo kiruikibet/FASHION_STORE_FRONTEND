@@ -1,5 +1,6 @@
 // App.jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { CartProvider } from "./context/CartContext";
 import CategoryPage from "./pages/Category"
 import MainLayout from "./layouts/MainLayout";
 import AuthLayout from "./layouts/AuthLayout";
@@ -7,6 +8,8 @@ import Home from "./pages/Home";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import AdminPage from "./pages/Admin";
+import Cart from "./pages/Cart";
+import ProductDetails from "./pages/ProductDetails";
 import ProtectedRoute from "./layouts/ProtectedRoute";
 
 
@@ -20,14 +23,13 @@ function Page({ title }) {
 
 export default function App() {
   return (
-    <>
-     
-
+    <CartProvider>
       <Routes>
         <Route element={<MainLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/category/:category" element={<CategoryPage />} />      
-        <Route path="/cart" element={<Page title="Cart" />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/category/:category" element={<CategoryPage />} />      
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
         </Route>
 
         <Route element={<AuthLayout />}>
@@ -44,7 +46,6 @@ export default function App() {
         </Route>    
         
       </Routes>
-         
-    </>
+    </CartProvider>
   );
 }
